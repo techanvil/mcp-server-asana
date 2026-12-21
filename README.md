@@ -1,6 +1,8 @@
 # MCP Server for Asana
 
-[![npm version](https://badge.fury.io/js/%40roychri%2Fmcp-server-asana.svg)](https://www.npmjs.com/package/@roychri/mcp-server-asana)
+> **This is a fork of [roychri/mcp-server-asana](https://github.com/roychri/mcp-server-asana).**
+> It is not published to npm: install it from this GitHub repository as shown in [Setup](#setup),
+> not with `@roychri/mcp-server-asana`, which installs the upstream version.
 
 This Model Context Protocol server implementation of Asana allows you
 to talk to Asana API from MCP Client such as Anthropic's Claude
@@ -10,8 +12,6 @@ More details on MCP here:
  - https://www.anthropic.com/news/model-context-protocol
  - https://modelcontextprotocol.io/introduction
  - https://github.com/modelcontextprotocol
-
-<a href="https://glama.ai/mcp/servers/ln1qzdhwmc"><img width="380" height="200" src="https://glama.ai/mcp/servers/ln1qzdhwmc/badge" alt="mcp-server-asana MCP server" /></a>
 
 ## Environment Variables
 
@@ -35,7 +35,7 @@ Example:
 
 Another example:
 
-![Claude Desktop Example](https://raw.githubusercontent.com/roychri/mcp-server-asana/main/mcp-server-asana-claude-example.png)
+![Claude Desktop Example](mcp-server-asana-claude-example.png)
 
 ## Tools
 
@@ -489,7 +489,7 @@ Another example:
      "mcpServers": {
        "asana": {
          "command": "npx",
-         "args": ["-y", "@roychri/mcp-server-asana"],
+         "args": ["-y", "github:techanvil/mcp-server-asana"],
          "env": {
            "ASANA_ACCESS_TOKEN": "your-asana-access-token"
          }
@@ -503,7 +503,7 @@ Another example:
    Use the following command to install and configure the MCP server:
    
    ```bash
-   claude mcp add asana -e ASANA_ACCESS_TOKEN=<TOKEN> -- npx -y @roychri/mcp-server-asana
+   claude mcp add asana -e ASANA_ACCESS_TOKEN=<TOKEN> -- npx -y github:techanvil/mcp-server-asana
    ```
    
    Replace `<TOKEN>` with your Asana access token.
@@ -516,21 +516,32 @@ Another example:
    [mcp_servers.asana]
    command = "npx"
    args = [
-     "-y", "@roychri/mcp-server-asana"
+     "-y", "github:techanvil/mcp-server-asana"
    ]
    env = {ASANA_ACCESS_TOKEN= "<TOKEN>"}
    ```
 
    Replace `<TOKEN>` with your Asana access token.
 
-If you want to install the beta version (not yet released), you can use:
+`npx` downloads this repository and builds it on first run, which takes a little longer than an npm install. To pin a specific version, add a branch, tag or commit: `github:techanvil/mcp-server-asana#<ref>`.
 
-* `@roychri/mcp-server-asana@beta`
+### Running from a local clone
 
-You can find the current beta release, if any, with either:
+To run your own build instead, for example while working on changes:
 
-1. https://www.npmjs.com/package/@roychri/mcp-server-asana?activeTab=versions
-2. `npm dist-tag ls @roychri/mcp-server-asana`
+```bash
+git clone https://github.com/techanvil/mcp-server-asana.git
+cd mcp-server-asana
+npm ci
+```
+
+`npm ci` also builds the server into `dist/`. Then use `node` with the absolute path to `dist/index.js` in place of `npx` in any of the configurations above, for example:
+
+```bash
+claude mcp add asana -e ASANA_ACCESS_TOKEN=<TOKEN> -- node /path/to/mcp-server-asana/dist/index.js
+```
+
+Run `npm run build` again after pulling or changing the code.
 
 ## Troubleshooting
 
